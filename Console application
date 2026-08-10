@@ -1,15 +1,105 @@
+import java.util.Scanner;
+
 public class Main {
+
+    static Scanner scanner = new Scanner(System.in);
+
+    static String accountName = "";
+    static String accountNumber = "";
+    static String accountPin = "";
 
     public static void main(String[] args) {
 
-        System.out.println("================================");
-        System.out.println("       WELCOME TO BANK");
-        System.out.println("================================");
+        int choice;
 
-        System.out.println("1. Create Account");
-        System.out.println("2. Login");
-        System.out.println("3. Exit");
+        do {
+            System.out.println("\n================================");
+            System.out.println("       BANKING SYSTEM");
+            System.out.println("================================");
+            System.out.println("1. Create Account");
+            System.out.println("2. Login");
+            System.out.println("3. View Account Details");
+            System.out.println("4. Exit");
+            System.out.println("================================");
 
-        System.out.println("================================");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            if (choice == 1) {
+                createAccount();
+            } 
+            else if (choice == 2) {
+                login();
+            } 
+            else if (choice == 3) {
+                viewAccountDetails();
+            } 
+            else if (choice == 4) {
+                System.out.println("Thank you for using Banking System!");
+            } 
+            else {
+                System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+    }
+
+    // Module 1 - Create Account
+    static void createAccount() {
+
+        System.out.println("\n===== CREATE ACCOUNT =====");
+
+        System.out.print("Enter your name: ");
+        accountName = scanner.nextLine();
+
+        System.out.print("Enter account number: ");
+        accountNumber = scanner.nextLine();
+
+        System.out.print("Enter PIN: ");
+        accountPin = scanner.nextLine();
+
+        System.out.println("\nAccount created successfully!");
+    }
+
+    // Module 2 - Login
+    static void login() {
+
+        System.out.println("\n===== LOGIN =====");
+
+        if (accountNumber.equals("")) {
+            System.out.println("No account found. Please create an account first.");
+            return;
+        }
+
+        System.out.print("Enter account number: ");
+        String enteredAccountNumber = scanner.nextLine();
+
+        System.out.print("Enter PIN: ");
+        String enteredPin = scanner.nextLine();
+
+        if (enteredAccountNumber.equals(accountNumber)
+                && enteredPin.equals(accountPin)) {
+
+            System.out.println("Login successful!");
+            System.out.println("Welcome " + accountName);
+
+        } else {
+            System.out.println("Invalid account number or PIN!");
+        }
+    }
+
+    // Module 3 - View Account Details
+    static void viewAccountDetails() {
+
+        System.out.println("\n===== ACCOUNT DETAILS =====");
+
+        if (accountNumber.equals("")) {
+            System.out.println("No account found. Please create an account first.");
+            return;
+        }
+
+        System.out.println("Account Holder : " + accountName);
+        System.out.println("Account Number : " + accountNumber);
     }
 }
