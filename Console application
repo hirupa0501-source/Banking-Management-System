@@ -1,3 +1,5 @@
+```java
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -7,6 +9,9 @@ public class Main {
     static String accountName = "";
     static String accountNumber = "";
     static String accountPin = "";
+    static double balance = 1000;
+
+    static ArrayList<String> transactions = new ArrayList<>();
 
     public static void main(String[] args) {
 
@@ -14,12 +19,18 @@ public class Main {
 
         do {
             System.out.println("\n================================");
-            System.out.println("       BANKING SYSTEM");
+            System.out.println("        BANKING SYSTEM");
             System.out.println("================================");
             System.out.println("1. Create Account");
             System.out.println("2. Login");
             System.out.println("3. View Account Details");
-            System.out.println("4. Exit");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Deposit Money");
+            System.out.println("6. Withdraw Money");
+            System.out.println("7. Mini Statement");
+            System.out.println("8. Transfer Money");
+            System.out.println("9. Change PIN");
+            System.out.println("10. Exit");
             System.out.println("================================");
 
             System.out.print("Enter your choice: ");
@@ -28,24 +39,42 @@ public class Main {
 
             if (choice == 1) {
                 createAccount();
-            } 
+            }
             else if (choice == 2) {
                 login();
-            } 
+            }
             else if (choice == 3) {
                 viewAccountDetails();
-            } 
+            }
             else if (choice == 4) {
-                System.out.println("Thank you for using Banking System!");
-            } 
+                checkBalance();
+            }
+            else if (choice == 5) {
+                depositMoney();
+            }
+            else if (choice == 6) {
+                withdrawMoney();
+            }
+            else if (choice == 7) {
+                miniStatement();
+            }
+            else if (choice == 8) {
+                transferMoney();
+            }
+            else if (choice == 9) {
+                changePin();
+            }
+            else if (choice == 10) {
+                System.out.println("\nThank you for using Banking System!");
+            }
             else {
-                System.out.println("Invalid choice!");
+                System.out.println("\nInvalid choice! Please try again.");
             }
 
-        } while (choice != 4);
+        } while (choice != 10);
     }
 
-    // Module 1 - Create Account
+    // Module from Commit 1
     static void createAccount() {
 
         System.out.println("\n===== CREATE ACCOUNT =====");
@@ -56,19 +85,19 @@ public class Main {
         System.out.print("Enter account number: ");
         accountNumber = scanner.nextLine();
 
-        System.out.print("Enter PIN: ");
+        System.out.print("Create 4-digit PIN: ");
         accountPin = scanner.nextLine();
 
         System.out.println("\nAccount created successfully!");
     }
 
-    // Module 2 - Login
+    // Module from Commit 2
     static void login() {
 
         System.out.println("\n===== LOGIN =====");
 
         if (accountNumber.equals("")) {
-            System.out.println("No account found. Please create an account first.");
+            System.out.println("Please create an account first.");
             return;
         }
 
@@ -89,17 +118,161 @@ public class Main {
         }
     }
 
-    // Module 3 - View Account Details
+    // Module from Commit 2
     static void viewAccountDetails() {
 
         System.out.println("\n===== ACCOUNT DETAILS =====");
 
         if (accountNumber.equals("")) {
-            System.out.println("No account found. Please create an account first.");
+            System.out.println("No account found.");
             return;
         }
 
         System.out.println("Account Holder : " + accountName);
         System.out.println("Account Number : " + accountNumber);
+        System.out.println("Account Balance: " + balance);
+    }
+
+    // Module from Commit 2
+    static void checkBalance() {
+
+        System.out.println("\n===== CHECK BALANCE =====");
+        System.out.println("Current Balance: " + balance);
+    }
+
+    // Module from Commit 2
+    static void depositMoney() {
+
+        System.out.println("\n===== DEPOSIT MONEY =====");
+
+        System.out.print("Enter amount to deposit: ");
+        double amount = scanner.nextDouble();
+        scanner.nextLine();
+
+        if (amount > 0) {
+
+            balance = balance + amount;
+
+            transactions.add("Deposited: " + amount);
+
+            System.out.println("Amount deposited successfully.");
+            System.out.println("Updated Balance: " + balance);
+
+        } else {
+            System.out.println("Please enter a valid amount.");
+        }
+    }
+
+    // Module from Commit 2
+    static void withdrawMoney() {
+
+        System.out.println("\n===== WITHDRAW MONEY =====");
+
+        System.out.print("Enter amount to withdraw: ");
+        double amount = scanner.nextDouble();
+        scanner.nextLine();
+
+        if (amount <= 0) {
+
+            System.out.println("Please enter a valid amount.");
+
+        } else if (amount <= balance) {
+
+            balance = balance - amount;
+
+            transactions.add("Withdrawn: " + amount);
+
+            System.out.println("Withdrawal successful.");
+            System.out.println("Remaining Balance: " + balance);
+
+        } else {
+
+            System.out.println("Insufficient balance.");
+        }
+    }
+
+    // Module from Commit 2
+    static void miniStatement() {
+
+        System.out.println("\n===== MINI STATEMENT =====");
+
+        if (transactions.size() == 0) {
+
+            System.out.println("No transactions available.");
+
+        } else {
+
+            for (String transaction : transactions) {
+                System.out.println(transaction);
+            }
+        }
+
+        System.out.println("Current Balance: " + balance);
+    }
+
+    // NEW MODULE - Commit 3
+    static void transferMoney() {
+
+        System.out.println("\n===== TRANSFER MONEY =====");
+
+        System.out.print("Enter receiver account number: ");
+        String receiverAccount = scanner.nextLine();
+
+        System.out.print("Enter transfer amount: ");
+        double amount = scanner.nextDouble();
+        scanner.nextLine();
+
+        if (amount <= 0) {
+
+            System.out.println("Please enter a valid amount.");
+
+        } else if (amount <= balance) {
+
+            balance = balance - amount;
+
+            transactions.add(
+                "Transferred: " + amount
+                + " to Account " + receiverAccount
+            );
+
+            System.out.println("Money transferred successfully.");
+            System.out.println("Transferred Amount: " + amount);
+            System.out.println("Remaining Balance: " + balance);
+
+        } else {
+
+            System.out.println("Insufficient balance.");
+        }
+    }
+
+    // NEW MODULE - Commit 3
+    static void changePin() {
+
+        System.out.println("\n===== CHANGE PIN =====");
+
+        System.out.print("Enter current PIN: ");
+        String currentPin = scanner.nextLine();
+
+        if (currentPin.equals(accountPin)) {
+
+            System.out.print("Enter new 4-digit PIN: ");
+            String newPin = scanner.nextLine();
+
+            if (newPin.length() == 4 && newPin.matches("\\d+")) {
+
+                accountPin = newPin;
+
+                System.out.println("PIN changed successfully.");
+
+            } else {
+
+                System.out.println("PIN must contain exactly 4 digits.");
+            }
+
+        } else {
+
+            System.out.println("Incorrect current PIN.");
+        }
     }
 }
+```
